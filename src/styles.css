@@ -1,57 +1,62 @@
+/* Only the parts of HeroUI this site uses: its theme, Modal and Kbd. */
+@layer theme, base, components, utilities;
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "tw-animate-css";
+@import "@heroui/styles/base/base.css" layer(base);
+@import "@heroui/styles/components/modal.css" layer(components);
+@import "@heroui/styles/components/kbd.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  --color-faint: var(--muted);
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 :root,
 [data-theme="light"] {
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.15 0 0);
-  --muted: oklch(0.46 0 0);
-  --accent: oklch(0.15 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.985 0.001 90);
+  --foreground: oklch(0.18 0.003 285);
+  --muted: oklch(0.47 0.004 285);
+  --accent: oklch(0.18 0.003 285);
+  --accent-foreground: oklch(0.985 0.001 90);
   --surface: oklch(1 0 0);
-  --surface-secondary: oklch(0.96 0 0);
-  --default: oklch(0.93 0 0);
-  --default-foreground: oklch(0.15 0 0);
-  --border: oklch(0.89 0 0);
-  --separator: oklch(0.89 0 0);
-  --focus: oklch(0.15 0 0);
+  --surface-secondary: oklch(0.958 0.002 90);
+  --default: oklch(0.94 0.002 90);
+  --default-foreground: oklch(0.18 0.003 285);
+  --border: oklch(0.9 0.002 90);
+  --separator: oklch(0.9 0.002 90);
+  --focus: oklch(0.18 0.003 285);
   --radius: 0.75rem;
-
-  --skin: #c99572;
-  --skin-shade: #a87556;
-  --hair: #1d1714;
-  --shirt: #171717;
-  --fx-alpha: 0.14;
 }
 
 .dark,
 [data-theme="dark"] {
-  --background: oklch(0.13 0 0);
-  --foreground: oklch(0.97 0 0);
-  --muted: oklch(0.66 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.13 0 0);
-  --surface: oklch(0.175 0 0);
-  --surface-secondary: oklch(0.21 0 0);
-  --default: oklch(0.24 0 0);
-  --default-foreground: oklch(0.97 0 0);
-  --border: oklch(0.27 0 0);
-  --separator: oklch(0.27 0 0);
-  --overlay: oklch(0.175 0 0);
-  --focus: oklch(0.97 0 0);
+  --background: oklch(0.15 0.002 285);
+  --foreground: oklch(0.965 0.001 90);
+  --muted: oklch(0.68 0.004 285);
+  --accent: oklch(0.965 0.001 90);
+  --accent-foreground: oklch(0.15 0.002 285);
+  --surface: oklch(0.18 0.003 285);
+  --surface-secondary: oklch(0.205 0.003 285);
+  --default: oklch(0.24 0.003 285);
+  --default-foreground: oklch(0.965 0.001 90);
+  --border: oklch(0.265 0.003 285);
+  --separator: oklch(0.265 0.003 285);
+  --overlay: oklch(0.18 0.003 285);
+  --focus: oklch(0.965 0.001 90);
+}
 
-  --shirt: #e5e5e5;
-  --fx-alpha: 0.1;
+/* Page container: every section lines up on the same edges. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 78rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 @keyframes fx-rotate {
@@ -83,20 +88,6 @@
   animation: fx-pan 6s linear infinite;
 }
 
-@utility fx-line {
-  background: linear-gradient(
-    90deg,
-    oklch(0.78 0.18 20),
-    oklch(0.82 0.17 90),
-    oklch(0.78 0.18 160),
-    oklch(0.72 0.18 260),
-    oklch(0.74 0.2 330),
-    oklch(0.78 0.18 20)
-  );
-  background-size: 200% 100%;
-  animation: fx-pan 6s linear infinite;
-}
-
 @utility fx-fill {
   background:
     radial-gradient(circle at 22% 28%, oklch(0.74 0.2 20), transparent 46%),
@@ -122,21 +113,121 @@
   will-change: transform;
 }
 
-@utility fx-mesh {
-  background: linear-gradient(
-    120deg,
-    oklch(0.72 0.2 20),
-    oklch(0.82 0.17 90),
-    oklch(0.76 0.17 165),
-    oklch(0.68 0.2 260),
-    oklch(0.72 0.21 330)
-  );
-}
-
 @utility safari-clip {
   isolation: isolate;
   -webkit-mask-image: -webkit-radial-gradient(white, black);
   mask-image: radial-gradient(white, black);
+}
+
+/*
+ * Chapters of light. Each color goes from the dark edge of the screen (deep) to the
+ * bright core. White text of 1.2rem semibold and up reads on every tone.
+ */
+.light-blue {
+  --deep: oklch(0.16 0.08 268);
+  --ring-3: oklch(0.3 0.14 266);
+  --ring-2: oklch(0.42 0.18 264);
+  --ring-1: oklch(0.53 0.21 261);
+  --core: oklch(0.62 0.17 250);
+}
+
+.light-violet {
+  --deep: oklch(0.15 0.07 295);
+  --ring-3: oklch(0.3 0.15 298);
+  --ring-2: oklch(0.43 0.2 304);
+  --ring-1: oklch(0.54 0.24 310);
+  --core: oklch(0.66 0.22 318);
+}
+
+.light-red {
+  --deep: oklch(0.16 0.05 15);
+  --ring-3: oklch(0.3 0.11 14);
+  --ring-2: oklch(0.43 0.16 14);
+  --ring-1: oklch(0.54 0.2 16);
+  --core: oklch(0.65 0.2 19);
+}
+
+.light-teal {
+  --deep: oklch(0.15 0.035 225);
+  --ring-3: oklch(0.28 0.055 222);
+  --ring-2: oklch(0.4 0.073 218);
+  --ring-1: oklch(0.5 0.088 214);
+  --core: oklch(0.62 0.105 208);
+}
+
+.light-orange {
+  --deep: oklch(0.16 0.045 30);
+  --ring-3: oklch(0.32 0.11 30);
+  --ring-2: oklch(0.46 0.16 32);
+  --ring-1: oklch(0.56 0.19 36);
+  --core: oklch(0.66 0.18 45);
+}
+
+.light-green {
+  --deep: oklch(0.15 0.035 165);
+  --ring-3: oklch(0.28 0.06 162);
+  --ring-2: oklch(0.4 0.09 160);
+  --ring-1: oklch(0.5 0.115 157);
+  --core: oklch(0.62 0.14 155);
+}
+
+/* Width of the bright core. A chapter can set its own. */
+:root {
+  --light-size: min(150vw, 130svh);
+}
+
+/* Each circle is brighter at its rim, as if the light spread outwards. */
+.light-ring-3 {
+  background: radial-gradient(closest-side, var(--deep), var(--ring-3) 96%);
+}
+
+.light-ring-2 {
+  background: radial-gradient(closest-side, var(--ring-3), var(--ring-2) 94%);
+}
+
+.light-ring-1 {
+  background: radial-gradient(closest-side, var(--ring-2) 40%, var(--ring-1) 96%);
+}
+
+.light-core {
+  background: radial-gradient(closest-side, var(--core) 95%, color-mix(in oklab, var(--core) 82%, white) 99.7%, transparent);
+}
+
+/* Fine noise over the light, which also hides banding in the gradients. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.4 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Code colors for the "how it works" sheets. */
+:root {
+  --code-keyword: oklch(0.5 0.2 320);
+  --code-string: oklch(0.48 0.13 150);
+  --code-number: oklch(0.52 0.14 55);
+  --code-tag: oklch(0.5 0.17 255);
+}
+
+.dark {
+  --code-keyword: oklch(0.78 0.15 320);
+  --code-string: oklch(0.82 0.14 150);
+  --code-number: oklch(0.82 0.13 75);
+  --code-tag: oklch(0.76 0.12 250);
+}
+
+/* Page changes: a short cross-fade, with the company name moving into place. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
 html {
@@ -157,21 +248,6 @@ body {
   color: var(--accent-foreground);
 }
 
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
-.text-outline {
-  -webkit-text-stroke: 1.5px var(--foreground);
-  color: transparent;
-}
-
 @keyframes blob {
   0%,
   100% {
@@ -189,26 +265,32 @@ body {
   animation: blob 9s ease-in-out infinite;
 }
 
-@keyframes marquee {
+/* Project artwork: slow, quiet motion. */
+@keyframes art-flow {
   to {
-    transform: translateX(-50%);
+    stroke-dashoffset: -160;
   }
 }
 
-.animate-marquee {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
+.art-flow {
+  stroke-dasharray: 24 136;
+  animation: art-flow 4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee,
   .animate-blob,
   .fx-text,
-  .fx-line,
+  .art-flow,
   .fx-fill,
   .fx-glow {
     animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

@@ -32,6 +32,7 @@ export const jobs: Job[] = [
       en: [
         "Led the front-end creation of three brands: Reals, BingoBet and BetGo.",
         "Built two complete Sportsbooks from scratch — Reals and BetGo — fully integrated with Sportradar: events, markets, odds and betting flows.",
+        "Work on O Cofre, a platform for digital packs with real graded Pokémon cards, across the front-end and backend services.",
         "Worked on the backend real-time layer with NestJS and Socket.IO, streaming live odds and events to the front-end.",
         "Integrated gamification and betting systems such as Smartico and BetBy, contributing to backend services and APIs.",
         "Manage development tasks, run code reviews and approve pull requests to keep quality, consistency and scalability.",
@@ -40,6 +41,7 @@ export const jobs: Job[] = [
       pt: [
         "Liderei a criação do front-end de três marcas: Reals, BingoBet e BetGo.",
         "Construí dois Sportsbooks completos do zero — Reals e BetGo — integrados à Sportradar: eventos, mercados, odds e fluxos de aposta.",
+        "Trabalho no O Cofre, plataforma de pacotes digitais com cartas Pokémon graduadas reais, no front-end e em serviços de backend.",
         "Atuei no backend da camada em tempo real com NestJS e Socket.IO, transmitindo odds e eventos ao vivo para o front-end.",
         "Integrei sistemas de gamificação e apostas como Smartico e BetBy, contribuindo com serviços de backend e APIs.",
         "Gerencio tarefas, faço code reviews e aprovo pull requests garantindo qualidade, consistência e escalabilidade.",
@@ -54,17 +56,17 @@ export const jobs: Job[] = [
     role: { en: "Software Engineer", pt: "Engenheiro de Software" },
     period: { en: "Jun 2024 — Aug 2025", pt: "Jun 2024 — Ago 2025" },
     summary: {
-      en: "Cross-border payment solutions for Visa and Mastercard partners.",
-      pt: "Soluções de pagamento cross-border para parceiros Visa e Mastercard.",
+      en: "Cross-border payment solutions, working directly with Visa and Mastercard.",
+      pt: "Soluções de pagamento cross-border, trabalhando diretamente com Visa e Mastercard.",
     },
     highlights: {
       en: [
-        "Worked on cross-border payment solutions for Visa and Mastercard partners.",
+        "Worked on cross-border payment solutions, directly with Visa and Mastercard.",
         "Designed secure architectures using mTLS, MLE and PCI DSS compliance.",
         "Built services across Node.js and Java (Quarkus) with React front-ends, deployed on AWS with Docker.",
       ],
       pt: [
-        "Atuei em soluções de pagamento cross-border para parceiros Visa e Mastercard.",
+        "Atuei em soluções de pagamento cross-border, trabalhando diretamente com Visa e Mastercard.",
         "Projetei arquiteturas seguras com mTLS, MLE e conformidade PCI DSS.",
         "Desenvolvi serviços em Node.js e Java (Quarkus) com front-ends em React, publicados na AWS com Docker.",
       ],
@@ -115,40 +117,89 @@ export const jobs: Job[] = [
   },
 ];
 
+export type ProjectId = "realtime" | "bingobet";
+
 export type Project = {
+  id: ProjectId;
   title: string;
   tag: Record<Lang, string>;
   description: Record<Lang, string>;
   stack: string[];
+  /** Color of the project's card, as an oklch hue. */
   hue: number;
-  wide?: boolean;
-  big?: boolean;
+};
+
+/** The projects with a scene of their own, in the order of the page. */
+export const cofre = {
+  title: { en: "O Cofre", pt: "O Cofre" },
+  label: { en: "Digital packs, real cards", pt: "Pacotes digitais, cartas reais" },
+  role: { en: "My part: front-end and backend services", pt: "Meu papel: front-end e serviços de backend" },
+  url: "https://ocofre.com/",
+  steps: [
+    {
+      title: { en: "Open a pack online.", pt: "Abra um pacote online." },
+      text: { en: "Each one holds a real Pokémon card.", pt: "Cada um traz uma carta Pokémon de verdade." },
+    },
+    {
+      title: { en: "See the odds first.", pt: "Veja as chances antes." },
+      text: { en: "They are published, so you can check before buying.", pt: "Elas ficam publicadas, para você conferir antes de comprar." },
+    },
+    {
+      title: { en: "The card is yours.", pt: "A carta é sua." },
+      text: { en: "Keep it in the vault, sell it back or get it at home.", pt: "Guarde no cofre, venda de volta ou receba em casa." },
+    },
+  ],
+};
+
+export const sportsbook = {
+  label: { en: "Reals and BetGo, integrated with Sportradar", pt: "Reals e BetGo, integrados à Sportradar" },
+  title: { en: "Sportsbooks from scratch.", pt: "Sportsbook do zero." },
+  live: { en: "Live", pt: "Ao vivo" },
+  /** Made-up teams, for the drawing. */
+  matches: [
+    { en: "North FC x South FC", pt: "Norte FC x Sul FC" },
+    { en: "Sun United x Moon City", pt: "Sol Unido x Lua Clube" },
+    { en: "Blue Lake x Open Sea", pt: "Lago Azul x Mar Aberto" },
+  ],
+  steps: [
+    {
+      title: { en: "Built piece by piece.", pt: "Construído peça por peça." },
+      text: { en: "Events, markets, odds, bet slip and the whole betting experience.", pt: "Eventos, mercados, odds, bet slip e toda a experiência de aposta." },
+    },
+    {
+      title: { en: "Odds that move live.", pt: "Odds que mudam ao vivo." },
+      text: { en: "Sportradar's data reaches the screen in real time.", pt: "Os dados da Sportradar chegam à tela em tempo real." },
+    },
+    {
+      title: { en: "One core, two brands.", pt: "Um núcleo, duas marcas." },
+      text: { en: "Reals and BetGo, each with its own identity, layouts and flows.", pt: "Reals e BetGo, cada uma com identidade, layouts e fluxos próprios." },
+    },
+  ],
+};
+
+export const muevy = {
+  label: { en: "Muevy, working directly with Visa and Mastercard", pt: "Muevy, diretamente com Visa e Mastercard" },
+  title: { en: "Money without borders.", pt: "Dinheiro sem fronteiras." },
+  steps: [
+    {
+      title: { en: "It leaves one country.", pt: "Sai de um país." },
+      text: { en: "Cross-border payments, from the front-end in React to the services.", pt: "Pagamentos cross-border, do front-end em React aos serviços." },
+    },
+    {
+      title: { en: "It travels protected.", pt: "Viaja protegido." },
+      text: { en: "Secure architecture with mTLS, MLE and PCI DSS compliance.", pt: "Arquitetura segura com mTLS, MLE e conformidade PCI DSS." },
+    },
+    {
+      title: { en: "It arrives in the other.", pt: "Chega no outro." },
+      text: { en: "Services in Node.js and Java (Quarkus), on AWS with Docker.", pt: "Serviços em Node.js e Java (Quarkus), na AWS com Docker." },
+    },
+  ],
 };
 
 export const projects: Project[] = [
   {
-    title: "Reals Sportsbook",
-    tag: { en: "Sportsbook · built from scratch", pt: "Sportsbook · feito do zero" },
-    description: {
-      en: "A complete sportsbook front-end built from the ground up and integrated with Sportradar: live events, markets, real-time odds, bet slip and the whole betting UX.",
-      pt: "Front-end de sportsbook completo, construído do zero e integrado à Sportradar: eventos ao vivo, mercados, odds em tempo real, bet slip e toda a UX de apostas.",
-    },
-    stack: ["React", "TypeScript", "Sportradar", "Socket.IO"],
-    hue: 300,
-    big: true,
-  },
-  {
-    title: "BetGo Sportsbook",
-    tag: { en: "Sportsbook · built from scratch", pt: "Sportsbook · feito do zero" },
-    description: {
-      en: "The second sportsbook built from zero — same real-time core, its own brand identity, layouts and flows, pixel-accurate from Figma.",
-      pt: "O segundo sportsbook feito do zero — o mesmo núcleo em tempo real, com identidade, layouts e fluxos próprios da marca, pixel-perfect a partir do Figma.",
-    },
-    stack: ["React", "TypeScript", "Sportradar", "Socket.IO"],
-    hue: 200,
-    big: true,
-  },
-  {
+    id: "realtime",
+    hue: 155,
     title: "Real-time backend",
     tag: { en: "Backend · WebSockets", pt: "Backend · WebSockets" },
     description: {
@@ -156,11 +207,10 @@ export const projects: Project[] = [
       pt: "Atuação no backend da camada em tempo real com NestJS e Socket.IO — levando odds, mercados e eventos ao vivo para os sportsbooks no momento em que mudam.",
     },
     stack: ["NestJS", "Socket.IO", "Node.js", "TypeScript"],
-    hue: 140,
-    wide: true,
-    big: true,
   },
   {
+    id: "bingobet",
+    hue: 45,
     title: "BingoBet",
     tag: { en: "iGaming brand", pt: "Marca iGaming" },
     description: {
@@ -168,23 +218,14 @@ export const projects: Project[] = [
       pt: "Front-end da marca com gamificação via Smartico e apostas esportivas via BetBy.",
     },
     stack: ["React", "BetBy", "Smartico"],
-    hue: 30,
-  },
-  {
-    title: "Cross-border Payments",
-    tag: { en: "Fintech · Visa & Mastercard", pt: "Fintech · Visa & Mastercard" },
-    description: {
-      en: "Secure payment architecture with mTLS, message-level encryption and PCI DSS compliance.",
-      pt: "Arquitetura de pagamentos segura com mTLS, criptografia em nível de mensagem e conformidade PCI DSS.",
-    },
-    stack: ["Java", "Quarkus", "Node.js", "AWS"],
-    hue: 250,
   },
 ];
 
-export const skills = [
-  "React", "TypeScript", "Node.js", "NestJS", "Socket.IO", "Java", "Angular", "React Native", "Tailwind",
-  "Prisma", "AWS", "Docker", "SQL Server", "MySQL", "Python", "SCSS", "Git", "Figma", "Quarkus",
+export const skills: { label: Record<Lang, string>; items: string[] }[] = [
+  { label: { en: "Front-end", pt: "Front-end" }, items: ["React", "TypeScript", "React Native", "Angular", "Tailwind", "SCSS"] },
+  { label: { en: "Back-end", pt: "Back-end" }, items: ["Node.js", "NestJS", "Socket.IO", "Java", "Quarkus", "Python"] },
+  { label: { en: "Data", pt: "Dados" }, items: ["Prisma", "SQL Server", "MySQL"] },
+  { label: { en: "Cloud and tools", pt: "Cloud e ferramentas" }, items: ["AWS", "Docker", "Git", "Figma"] },
 ];
 
 export const psalm = {
@@ -217,17 +258,13 @@ export const t = {
     contact: { en: "Contact", pt: "Contato" },
   },
   hero: {
-    hello: { en: "Hi, I'm", pt: "Oi, eu sou o" },
-    role: { en: "Software Engineer", pt: "Engenheiro de Software" },
+    role: { en: "Software Engineer at UX Group, São Paulo", pt: "Engenheiro de Software na UX Group, São Paulo" },
     tagline: {
       en: "I build fast, pixel-accurate interfaces and the systems behind them — from iGaming platforms to cross-border payments.",
       pt: "Construo interfaces rápidas e pixel-perfect e os sistemas por trás delas — de plataformas de iGaming a pagamentos internacionais.",
     },
-    taglineGlow: { en: "the systems behind them", pt: "os sistemas por trás delas" },
     cta: { en: "Let's talk", pt: "Vamos conversar" },
     cv: { en: "See my work", pt: "Ver meu trabalho" },
-    scroll: { en: "Scroll", pt: "Scroll" },
-    status: { en: "Currently at UX Group", pt: "Atualmente na UX Group" },
   },
   about: {
     title: { en: "About", pt: "Sobre" },
@@ -235,11 +272,11 @@ export const t = {
       en: "Full stack developer passionate about crafting robust web apps with a strong focus on user experience.",
       pt: "Desenvolvedor full stack apaixonado por criar aplicações web robustas com forte foco em experiência do usuário.",
     },
-    leadGlow: { en: "user experience", pt: "experiência do usuário" },
     body: {
       en: "I started programming in 2019 at the Barueri Technical Institute, and since then I've shipped software for insurance giants, fintechs moving money across borders and iGaming brands serving thousands of players. Today I lead front-end at UX Group, review code, mentor and keep pixels honest. I'm also finishing a degree in Systems Analysis at Universidade São Judas Tadeu (2027).",
       pt: "Comecei a programar em 2019 no Instituto Técnico de Barueri e, desde então, entreguei software para grandes seguradoras, fintechs que movimentam dinheiro entre países e marcas de iGaming com milhares de jogadores. Hoje lidero o front-end na UX Group, faço code review e cuido de cada pixel. Também estou concluindo Análise de Sistemas na Universidade São Judas Tadeu (2027).",
     },
+    numbers: { en: "In numbers", pt: "Em números" },
     stats: [
       { value: "5+", label: { en: "years shipping", pt: "anos entregando" } },
       { value: "3", label: { en: "brands led", pt: "marcas lideradas" } },
@@ -251,25 +288,37 @@ export const t = {
     },
     languages: { en: "Portuguese (native) · English (intermediate) · Spanish (basic)", pt: "Português (nativo) · Inglês (intermediário) · Espanhol (básico)" },
     education: { en: "Education", pt: "Formação" },
+    schools: [
+      { name: "Universidade São Judas Tadeu", course: { en: "Bachelor in Systems Analysis · 2027", pt: "Bacharelado em Análise de Sistemas · 2027" } },
+      { name: "ITB — Instituto Técnico de Barueri", course: { en: "Technical High School in Informatics", pt: "Técnico em Informática" } },
+    ],
+    languagesLabel: { en: "Languages", pt: "Idiomas" },
+    softLabel: { en: "Strengths", pt: "Pontos fortes" },
   },
   statement: {
-    text: {
-      en: "Fast interfaces, precise pixels and real-time systems — from Figma to socket.",
-      pt: "Interfaces rápidas, pixels precisos e sistemas em tempo real — do Figma ao socket.",
+    label: {
+      en: "Fast interfaces, precise pixels and real-time systems",
+      pt: "Interfaces rápidas, pixels precisos e sistemas em tempo real",
     },
-    glow: { en: "from Figma to socket.", pt: "do Figma ao socket." },
+    title: { en: "From Figma to socket.", pt: "Do Figma ao socket." },
   },
   work: {
     title: { en: "Where I've worked", pt: "Onde trabalhei" },
     details: { en: "Read more", pt: "Ver detalhes" },
     back: { en: "Back", pt: "Voltar" },
+    next: { en: "Next", pt: "Próximo" },
   },
   projects: {
-    title: { en: "Selected work", pt: "Trabalhos em destaque" },
+    title: { en: "More of my work", pt: "Mais trabalhos" },
+    visit: { en: "Visit", pt: "Visitar" },
+    more: { en: "See the details", pt: "Ver os detalhes" },
     note: {
       en: "Most of my work lives behind NDAs — here's what I can show.",
       pt: "Boa parte do meu trabalho está sob NDA — aqui está o que posso mostrar.",
     },
+  },
+  how: {
+    close: { en: "Close", pt: "Fechar" },
   },
   contact: {
     title: { en: "Let's build something", pt: "Vamos construir algo" },

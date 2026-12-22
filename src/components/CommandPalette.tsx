@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Kbd, Modal } from "@heroui/react";
+import { Kbd } from "@heroui/react/kbd";
+import { Modal } from "@heroui/react/modal";
 import { useNavigate } from "@tanstack/react-router";
 import { jobs, profile, psalm, t } from "../lib/content";
 import { openPsalm } from "./Psalm139";
@@ -7,34 +8,13 @@ import { usePrefs } from "../lib/prefs";
 
 type Command = { id: string; group: string; label: string; hint?: string; secret?: boolean; run: () => void };
 
-export function openPalette() {
-  window.dispatchEvent(new Event("palette:open"));
-}
-
-export function CommandPalette() {
-  const [open, setOpen] = useState(false);
+export default function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
   const navigate = useNavigate();
   const { tr, lang, setLang, toggleTheme, theme } = usePrefs();
   const pt = lang === "pt";
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
-    const onOpen = () => setOpen(true);
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("palette:open", onOpen);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("palette:open", onOpen);
-    };
-  }, []);
 
   useEffect(() => {
     if (open) {
@@ -49,9 +29,9 @@ export function CommandPalette() {
     const exp = pt ? "Experiência" : "Experience";
     const act = pt ? "Ações" : "Actions";
     return [
-      { id: "about", group: nav, label: tr(t.nav.about), hint: "#about", run: go("about") },
-      { id: "work", group: nav, label: tr(t.nav.work), hint: "#work", run: go("work") },
       { id: "projects", group: nav, label: tr(t.nav.projects), hint: "#projects", run: go("projects") },
+      { id: "work", group: nav, label: tr(t.nav.work), hint: "#work", run: go("work") },
+      { id: "about", group: nav, label: tr(t.nav.about), hint: "#about", run: go("about") },
       { id: "contact", group: nav, label: tr(t.nav.contact), hint: "#contact", run: go("contact") },
       ...jobs.map((j) => ({
         id: `job-${j.slug}`,
@@ -94,7 +74,6 @@ export function CommandPalette() {
         <Modal.Container placement="top" size="md">
           <Modal.Dialog aria-label="Command palette" className="overflow-hidden p-0">
             <div className="flex items-center gap-3 border-b border-separator px-4">
-              <span className="font-mono text-accent">&gt;</span>
               <input
                 autoFocus
                 value={query}
@@ -114,7 +93,7 @@ export function CommandPalette() {
                   }
                 }}
                 placeholder={tr(t.palette.placeholder)}
-                className="h-14 flex-1 bg-transparent font-mono text-sm outline-none placeholder:text-muted"
+                className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
                 role="combobox"
                 aria-expanded="true"
                 aria-controls="palette-list"
@@ -127,7 +106,7 @@ export function CommandPalette() {
               {filtered.map((c, i) => (
                 <li key={c.id}>
                   {(i === 0 || filtered[i - 1].group !== c.group) && (
-                    <div className="px-3 pb-1 pt-3 font-mono text-[11px] uppercase tracking-widest text-muted">{c.group}</div>
+                    <div className="px-3 pb-1 pt-3 text-xs text-muted">{c.group}</div>
                   )}
                   <div
                     id={`cmd-${c.id}`}
@@ -141,7 +120,7 @@ export function CommandPalette() {
                     }`}
                   >
                     <span>{c.secret ? c.label.split(" · ")[0] : c.label}</span>
-                    {c.hint && <span className={`truncate font-mono text-xs ${i === active ? "opacity-80" : "text-muted"}`}>{c.hint}</span>}
+                    {c.hint && <span className={`truncate text-sm ${i === active ? "opacity-80" : "text-muted"}`}>{c.hint}</span>}
                   </div>
                 </li>
               ))}

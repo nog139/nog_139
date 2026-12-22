@@ -1,24 +1,26 @@
-import { motion, useScroll, useTransform } from "motion/react";
-import { Button, Chip } from "@heroui/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { profile, t } from "../lib/content";
 import { moodProps } from "../lib/mood";
 import { usePrefs } from "../lib/prefs";
-import { Highlight } from "./Highlight";
-import { Magnetic } from "./Magnetic";
+import { useScene } from "../lib/scene";
+import { HowItWorks } from "./HowItWorks";
+import { ChapterTitle, Light } from "./Light";
 import { Orb } from "./Orb";
 
-function Bouncy({ text, className }: { text: string; className?: string }) {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+function Bouncy({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className="inline-block whitespace-nowrap" aria-hidden>
       {[...text].map((ch, i) => (
         <motion.span
           key={i}
-          aria-hidden
           className="inline-block"
-          initial={{ y: "40%", opacity: 0, filter: "blur(14px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          transition={{ delay: 0.15 + i * 0.035, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ y: "35%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: delay + i * 0.03, duration: 0.7, ease: EASE }}
           whileHover={{ y: -14, rotate: i % 2 ? 6 : -6, transition: { type: "spring", stiffness: 400, damping: 8 } }}
         >
           {ch}
@@ -28,104 +30,111 @@ function Bouncy({ text, className }: { text: string; className?: string }) {
   );
 }
 
-const ring = "SOFTWARE ENGINEER • FRONT-END • FULL STACK • iGAMING • FINTECH • ";
+const pill = "inline-flex h-12 items-center whitespace-nowrap rounded-full px-6 text-[0.95rem] font-medium transition-colors";
 
+function Intro() {
+  const { tr } = usePrefs();
+  return (
+    <div className="wrap flex flex-col items-center pt-24 text-center sm:pt-28">
+      <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="text-muted sm:text-lg">
+        {tr(t.hero.role)}
+      </motion.p>
+      <h1
+        aria-label="Vinícius Nogueira"
+        className="mt-3 font-display text-[clamp(3.5rem,min(17.5vw,12svh),8rem)] font-semibold leading-[0.92] tracking-[-0.06em] lg:text-[min(10vw,18svh,10rem)]"
+      >
+        <Bouncy text="Vinícius" delay={0.1} /> <Bouncy text="Nogueira" delay={0.2} />
+      </h1>
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.8, ease: EASE }}>
+        <p className="mx-auto mt-5 max-w-2xl text-pretty leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{tr(t.hero.tagline)}</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className={`${pill} bg-accent text-accent-foreground hover:bg-foreground/85`}
+            {...moodProps("happy")}
+          >
+            {tr(t.hero.cta)}
+          </a>
+          <Link to="/" hash="projects" className={`${pill} border border-border hover:bg-surface-secondary`} {...moodProps("wink")}>
+            {tr(t.hero.cv)}
+          </Link>
+          <HowItWorks id="letters" />
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+const orbBox = "absolute left-0 top-0 w-[min(92vw,42rem)] -translate-x-1/2 -translate-y-1/2";
+
+/**
+ * The opening scene. The orb waits on the horizon, and scrolling turns it into the
+ * source of light of the first chapter: "a noite brilhará como o dia" (Salmos 139:12).
+ */
 export function Hero() {
   const { tr } = usePrefs();
-  const { scrollY } = useScroll();
-  const avatarY = useTransform(scrollY, [0, 600], [0, 80]);
-  const textY = useTransform(scrollY, [0, 600], [0, -40]);
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const p = useScene(ref);
+
+  const introOpacity = useTransform(p, [0, 0.2], [1, 0]);
+  const introY = useTransform(p, [0, 0.2], [0, -80]);
+  const introVisibility = useTransform(p, (v) => (v > 0.22 ? "hidden" : "visible"));
+  const sourceY = useTransform(p, [0, 0.5], ["0svh", "-14svh"]);
+  const lightOpacity = useTransform(p, [0.06, 0.16], [0, 1]);
+  const titleOpacity = useTransform(p, [0.36, 0.52], [0, 1]);
+  const titleY = useTransform(p, [0.36, 0.56], [60, 0]);
+
+  if (reduce) {
+    return (
+      <>
+        <section className="overflow-hidden">
+          <Intro />
+          <div className="relative mx-auto mt-4 w-[min(80vw,26rem)]">
+            <Orb />
+            <HowItWorks id="orb" className="absolute right-[8%] top-[10%]" />
+          </div>
+        </section>
+        <section className="light-blue dark relative min-h-svh [--light-size:min(290vw,155svh)] overflow-hidden bg-(--deep) px-5 pt-32 text-white">
+          <div className="absolute left-1/2 top-3/4">
+            <Light />
+          </div>
+          <div className="relative">
+            <ChapterTitle label={tr(t.statement.label)}>{tr(t.statement.title)}</ChapterTitle>
+          </div>
+          <div className="grain" />
+        </section>
+      </>
+    );
+  }
 
   return (
-    <section className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-8 px-4 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
-      <motion.div style={{ y: textY }} className="order-2 lg:order-1">
-        <motion.p
-          initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          className="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-muted"
-        >
-          {tr(t.hero.hello)}
-        </motion.p>
-
-        <h1 className="font-display text-[clamp(3rem,11vw,7.5rem)] font-extrabold leading-[0.88] tracking-tighter">
-          <span className="block pb-2">
-            <Bouncy text="Vinícius" />
-          </span>
-          <span className="block pb-2">
-            <Bouncy text="Nogueira" className="text-outline" />
-            <span className="fx-text">.</span>
-          </span>
-        </h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-        >
-          <p className="mt-6 font-display text-2xl font-semibold text-muted sm:text-3xl">{tr(t.hero.role)}</p>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-            <Highlight text={tr(t.hero.tagline)} glow={tr(t.hero.taglineGlow)} />
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <a href={`mailto:${profile.email}`} {...moodProps("happy")}>
-                <Button variant="primary" size="lg" className="pointer-events-none rounded-full px-7 font-semibold">
-                  {tr(t.hero.cta)} →
-                </Button>
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <Link to="/" hash="work" {...moodProps("wink")}>
-                <Button variant="outline" size="lg" className="pointer-events-none rounded-full px-7">
-                  {tr(t.hero.cv)}
-                </Button>
-              </Link>
-            </Magnetic>
+    <section ref={ref} className="light-blue relative h-[260svh] [--light-size:min(290vw,155svh)]">
+      <div className="sticky top-0 h-svh min-h-[35rem] overflow-hidden">
+        <motion.div data-scene style={{ y: sourceY }} className="absolute left-1/2 top-[max(86svh,43rem)]">
+          <motion.div data-scene style={{ opacity: lightOpacity }}>
+            <Light progress={p} from={0.06} to={0.62} />
+          </motion.div>
+          <div className={orbBox}>
+            <motion.div initial={{ y: "30%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.4, delay: 0.2, ease: EASE }}>
+              <Orb />
+            </motion.div>
+            <HowItWorks id="orb" className="absolute right-[8%] top-[10%]" />
           </div>
-
-          <Chip variant="soft" className="mt-8 gap-2">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-success" />
-            </span>
-            <Chip.Label>{tr(t.hero.status)}</Chip.Label>
-          </Chip>
         </motion.div>
-      </motion.div>
 
-      <motion.div
-        style={{ y: avatarY }}
-        initial={{ opacity: 0, scale: 0.7, filter: "blur(24px)" }}
-        animate={{ opacity: 1, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="relative order-1 mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:order-2 lg:max-w-[480px]"
-      >
-        <svg viewBox="0 0 200 200" className="absolute inset-0 animate-[spin_40s_linear_infinite] motion-reduce:animate-none" aria-hidden>
-          <defs>
-            <path id="ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
-          </defs>
-          <text className="fill-muted font-mono" fontSize="7.6" letterSpacing="2.4">
-            <textPath href="#ring">{ring}</textPath>
-          </text>
-        </svg>
-        <Orb />
-      </motion.div>
+        <div className="grain" />
 
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-xs uppercase tracking-[0.5em] text-muted sm:flex"
-      >
-        {tr(t.hero.scroll)}
-        <motion.span
-          className="block h-10 w-px bg-gradient-to-b from-accent to-transparent"
-          animate={{ scaleY: [0, 1, 0], originY: [0, 0, 1] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </motion.a>
+        <motion.div data-scene style={{ opacity: introOpacity, y: introY, visibility: introVisibility }} className="relative">
+          <Intro />
+        </motion.div>
+
+        <motion.div data-scene style={{ opacity: titleOpacity, y: titleY }} className="pointer-events-none absolute inset-x-0 top-[15svh] px-5 text-white">
+          <ChapterTitle label={tr(t.statement.label)}>{tr(t.statement.title)}</ChapterTitle>
+        </motion.div>
+      </div>
     </section>
   );
 }
