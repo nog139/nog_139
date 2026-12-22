@@ -1,25 +1,23 @@
-import { motion, useScroll, useTransform } from "motion/react";
-import { Button, Chip } from "@heroui/react";
+import { motion } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { profile, t } from "../lib/content";
 import { moodProps } from "../lib/mood";
 import { usePrefs } from "../lib/prefs";
-import { Highlight } from "./Highlight";
-import { Magnetic } from "./Magnetic";
 import { Orb } from "./Orb";
 
-function Bouncy({ text, className }: { text: string; className?: string }) {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+function Bouncy({ text, delay = 0 }: { text: string; delay?: number }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className="block" aria-hidden>
       {[...text].map((ch, i) => (
         <motion.span
           key={i}
-          aria-hidden
           className="inline-block"
-          initial={{ y: "40%", opacity: 0, filter: "blur(14px)" }}
-          animate={{ y: 0, opacity: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          transition={{ delay: 0.15 + i * 0.035, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -14, rotate: i % 2 ? 6 : -6, transition: { type: "spring", stiffness: 400, damping: 8 } }}
+          initial={{ y: "35%", opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: delay + i * 0.03, duration: 0.7, ease: EASE }}
+          whileHover={{ y: -10, transition: { type: "spring", stiffness: 400, damping: 10 } }}
         >
           {ch}
         </motion.span>
@@ -28,104 +26,66 @@ function Bouncy({ text, className }: { text: string; className?: string }) {
   );
 }
 
-const ring = "SOFTWARE ENGINEER • FRONT-END • FULL STACK • iGAMING • FINTECH • ";
+const pill = "inline-flex h-12 items-center whitespace-nowrap rounded-full px-6 text-[0.95rem] font-medium transition-colors";
 
 export function Hero() {
   const { tr } = usePrefs();
-  const { scrollY } = useScroll();
-  const avatarY = useTransform(scrollY, [0, 600], [0, 80]);
-  const textY = useTransform(scrollY, [0, 600], [0, -40]);
 
   return (
-    <section className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-8 px-4 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
-      <motion.div style={{ y: textY }} className="order-2 lg:order-1">
-        <motion.p
-          initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          className="mb-4 font-mono text-sm uppercase tracking-[0.3em] text-muted"
-        >
-          {tr(t.hero.hello)}
-        </motion.p>
+    <section className="wrap flex min-h-svh flex-col pt-24 sm:pt-28">
+      <div className="grid grow content-center items-center gap-8 pb-12 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+        <div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="mb-5 text-lg text-muted"
+          >
+            {tr(t.hero.role)}
+          </motion.p>
 
-        <h1 className="font-display text-[clamp(3rem,11vw,7.5rem)] font-extrabold leading-[0.88] tracking-tighter">
-          <span className="block pb-2">
-            <Bouncy text="Vinícius" />
-          </span>
-          <span className="block pb-2">
-            <Bouncy text="Nogueira" className="text-outline" />
-            <span className="fx-text">.</span>
-          </span>
-        </h1>
+          <h1 aria-label="Vinícius Nogueira" className="font-display text-[clamp(3.25rem,16vw,6rem)] font-medium leading-[0.94] tracking-[-0.055em] lg:text-[clamp(5.5rem,9vw,8.5rem)]">
+            <Bouncy text="Vinícius" delay={0.1} />
+            <Bouncy text="Nogueira" delay={0.2} />
+          </h1>
+
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.8, ease: EASE }}>
+            <p className="mt-8 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">{tr(t.hero.tagline)}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className={`${pill} bg-accent text-accent-foreground hover:bg-foreground/85`}
+                {...moodProps("happy")}
+              >
+                {tr(t.hero.cta)}
+              </a>
+              <Link to="/" hash="projects" className={`${pill} border border-border hover:bg-surface-secondary`} {...moodProps("wink")}>
+                {tr(t.hero.cv)}
+              </Link>
+            </div>
+          </motion.div>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-          transition={{ delay: 0.6, duration: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: EASE }}
+          className="order-first -ml-6 w-48 sm:w-60 lg:order-last lg:ml-auto lg:w-full lg:max-w-[27rem]"
         >
-          <p className="mt-6 font-display text-2xl font-semibold text-muted sm:text-3xl">{tr(t.hero.role)}</p>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-            <Highlight text={tr(t.hero.tagline)} glow={tr(t.hero.taglineGlow)} />
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Magnetic>
-              <a href={`mailto:${profile.email}`} {...moodProps("happy")}>
-                <Button variant="primary" size="lg" className="pointer-events-none rounded-full px-7 font-semibold">
-                  {tr(t.hero.cta)} →
-                </Button>
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <Link to="/" hash="work" {...moodProps("wink")}>
-                <Button variant="outline" size="lg" className="pointer-events-none rounded-full px-7">
-                  {tr(t.hero.cv)}
-                </Button>
-              </Link>
-            </Magnetic>
-          </div>
-
-          <Chip variant="soft" className="mt-8 gap-2">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-success" />
-            </span>
-            <Chip.Label>{tr(t.hero.status)}</Chip.Label>
-          </Chip>
+          <Orb />
         </motion.div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        style={{ y: avatarY }}
-        initial={{ opacity: 0, scale: 0.7, filter: "blur(24px)" }}
-        animate={{ opacity: 1, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        className="relative order-1 mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:order-2 lg:max-w-[480px]"
-      >
-        <svg viewBox="0 0 200 200" className="absolute inset-0 animate-[spin_40s_linear_infinite] motion-reduce:animate-none" aria-hidden>
-          <defs>
-            <path id="ring" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" />
-          </defs>
-          <text className="fill-muted font-mono" fontSize="7.6" letterSpacing="2.4">
-            <textPath href="#ring">{ring}</textPath>
-          </text>
-        </svg>
-        <Orb />
-      </motion.div>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-xs uppercase tracking-[0.5em] text-muted sm:flex"
-      >
-        {tr(t.hero.scroll)}
-        <motion.span
-          className="block h-10 w-px bg-gradient-to-b from-accent to-transparent"
-          animate={{ scaleY: [0, 1, 0], originY: [0, 0, 1] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </motion.a>
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-separator py-7 lg:grid-cols-4">
+        {t.hero.facts.map((f) => (
+          <div key={f.label.en}>
+            <dt className="text-sm text-muted">{tr(f.label)}</dt>
+            <dd className="mt-1">{tr(f.value)}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -32,6 +32,7 @@ export const jobs: Job[] = [
       en: [
         "Led the front-end creation of three brands: Reals, BingoBet and BetGo.",
         "Built two complete Sportsbooks from scratch — Reals and BetGo — fully integrated with Sportradar: events, markets, odds and betting flows.",
+        "Work on O Cofre, a platform for digital packs with real graded Pokémon cards, across the front-end and backend services.",
         "Worked on the backend real-time layer with NestJS and Socket.IO, streaming live odds and events to the front-end.",
         "Integrated gamification and betting systems such as Smartico and BetBy, contributing to backend services and APIs.",
         "Manage development tasks, run code reviews and approve pull requests to keep quality, consistency and scalability.",
@@ -40,6 +41,7 @@ export const jobs: Job[] = [
       pt: [
         "Liderei a criação do front-end de três marcas: Reals, BingoBet e BetGo.",
         "Construí dois Sportsbooks completos do zero — Reals e BetGo — integrados à Sportradar: eventos, mercados, odds e fluxos de aposta.",
+        "Trabalho no O Cofre, plataforma de pacotes digitais com cartas Pokémon graduadas reais, no front-end e em serviços de backend.",
         "Atuei no backend da camada em tempo real com NestJS e Socket.IO, transmitindo odds e eventos ao vivo para o front-end.",
         "Integrei sistemas de gamificação e apostas como Smartico e BetBy, contribuindo com serviços de backend e APIs.",
         "Gerencio tarefas, faço code reviews e aprovo pull requests garantindo qualidade, consistência e escalabilidade.",
@@ -115,18 +117,31 @@ export const jobs: Job[] = [
   },
 ];
 
+export type ProjectId = "cofre" | "reals" | "betgo" | "realtime" | "bingobet" | "payments";
+
 export type Project = {
+  id: ProjectId;
   title: string;
   tag: Record<Lang, string>;
   description: Record<Lang, string>;
-  stack: string[];
-  hue: number;
-  wide?: boolean;
-  big?: boolean;
+  stack?: string[];
+  url?: string;
 };
 
+/** The first project is the featured one. */
 export const projects: Project[] = [
   {
+    id: "cofre",
+    title: "O Cofre",
+    tag: { en: "Product · collectible cards", pt: "Produto · cartas colecionáveis" },
+    description: {
+      en: "Digital packs, real cards. People open graded Pokémon card packs online, see the odds before buying, then keep the card in the vault, sell it back or get it delivered at home.",
+      pt: "Pacotes digitais, cartas reais. A pessoa abre pacotes de cartas Pokémon graduadas online, vê as chances antes de comprar e depois guarda a carta no cofre, vende de volta ou recebe em casa.",
+    },
+    url: "https://ocofre.com/",
+  },
+  {
+    id: "reals",
     title: "Reals Sportsbook",
     tag: { en: "Sportsbook · built from scratch", pt: "Sportsbook · feito do zero" },
     description: {
@@ -134,10 +149,9 @@ export const projects: Project[] = [
       pt: "Front-end de sportsbook completo, construído do zero e integrado à Sportradar: eventos ao vivo, mercados, odds em tempo real, bet slip e toda a UX de apostas.",
     },
     stack: ["React", "TypeScript", "Sportradar", "Socket.IO"],
-    hue: 300,
-    big: true,
   },
   {
+    id: "betgo",
     title: "BetGo Sportsbook",
     tag: { en: "Sportsbook · built from scratch", pt: "Sportsbook · feito do zero" },
     description: {
@@ -145,10 +159,9 @@ export const projects: Project[] = [
       pt: "O segundo sportsbook feito do zero — o mesmo núcleo em tempo real, com identidade, layouts e fluxos próprios da marca, pixel-perfect a partir do Figma.",
     },
     stack: ["React", "TypeScript", "Sportradar", "Socket.IO"],
-    hue: 200,
-    big: true,
   },
   {
+    id: "realtime",
     title: "Real-time backend",
     tag: { en: "Backend · WebSockets", pt: "Backend · WebSockets" },
     description: {
@@ -156,11 +169,9 @@ export const projects: Project[] = [
       pt: "Atuação no backend da camada em tempo real com NestJS e Socket.IO — levando odds, mercados e eventos ao vivo para os sportsbooks no momento em que mudam.",
     },
     stack: ["NestJS", "Socket.IO", "Node.js", "TypeScript"],
-    hue: 140,
-    wide: true,
-    big: true,
   },
   {
+    id: "bingobet",
     title: "BingoBet",
     tag: { en: "iGaming brand", pt: "Marca iGaming" },
     description: {
@@ -168,9 +179,9 @@ export const projects: Project[] = [
       pt: "Front-end da marca com gamificação via Smartico e apostas esportivas via BetBy.",
     },
     stack: ["React", "BetBy", "Smartico"],
-    hue: 30,
   },
   {
+    id: "payments",
     title: "Cross-border Payments",
     tag: { en: "Fintech · Visa & Mastercard", pt: "Fintech · Visa & Mastercard" },
     description: {
@@ -178,13 +189,14 @@ export const projects: Project[] = [
       pt: "Arquitetura de pagamentos segura com mTLS, criptografia em nível de mensagem e conformidade PCI DSS.",
     },
     stack: ["Java", "Quarkus", "Node.js", "AWS"],
-    hue: 250,
   },
 ];
 
-export const skills = [
-  "React", "TypeScript", "Node.js", "NestJS", "Socket.IO", "Java", "Angular", "React Native", "Tailwind",
-  "Prisma", "AWS", "Docker", "SQL Server", "MySQL", "Python", "SCSS", "Git", "Figma", "Quarkus",
+export const skills: { label: Record<Lang, string>; items: string[] }[] = [
+  { label: { en: "Front-end", pt: "Front-end" }, items: ["React", "TypeScript", "React Native", "Angular", "Tailwind", "SCSS"] },
+  { label: { en: "Back-end", pt: "Back-end" }, items: ["Node.js", "NestJS", "Socket.IO", "Java", "Quarkus", "Python"] },
+  { label: { en: "Data", pt: "Dados" }, items: ["Prisma", "SQL Server", "MySQL"] },
+  { label: { en: "Cloud and tools", pt: "Cloud e ferramentas" }, items: ["AWS", "Docker", "Git", "Figma"] },
 ];
 
 export const psalm = {
@@ -217,17 +229,19 @@ export const t = {
     contact: { en: "Contact", pt: "Contato" },
   },
   hero: {
-    hello: { en: "Hi, I'm", pt: "Oi, eu sou o" },
     role: { en: "Software Engineer", pt: "Engenheiro de Software" },
     tagline: {
       en: "I build fast, pixel-accurate interfaces and the systems behind them — from iGaming platforms to cross-border payments.",
       pt: "Construo interfaces rápidas e pixel-perfect e os sistemas por trás delas — de plataformas de iGaming a pagamentos internacionais.",
     },
-    taglineGlow: { en: "the systems behind them", pt: "os sistemas por trás delas" },
     cta: { en: "Let's talk", pt: "Vamos conversar" },
     cv: { en: "See my work", pt: "Ver meu trabalho" },
-    scroll: { en: "Scroll", pt: "Scroll" },
-    status: { en: "Currently at UX Group", pt: "Atualmente na UX Group" },
+    facts: [
+      { label: { en: "Now", pt: "Agora" }, value: { en: "UX Group", pt: "UX Group" } },
+      { label: { en: "Based in", pt: "Onde" }, value: { en: "São Paulo, Brazil", pt: "São Paulo, Brasil" } },
+      { label: { en: "Focus", pt: "Foco" }, value: { en: "Front-end and full stack", pt: "Front-end e full stack" } },
+      { label: { en: "Industries", pt: "Setores" }, value: { en: "iGaming and fintech", pt: "iGaming e fintech" } },
+    ],
   },
   about: {
     title: { en: "About", pt: "Sobre" },
@@ -235,7 +249,6 @@ export const t = {
       en: "Full stack developer passionate about crafting robust web apps with a strong focus on user experience.",
       pt: "Desenvolvedor full stack apaixonado por criar aplicações web robustas com forte foco em experiência do usuário.",
     },
-    leadGlow: { en: "user experience", pt: "experiência do usuário" },
     body: {
       en: "I started programming in 2019 at the Barueri Technical Institute, and since then I've shipped software for insurance giants, fintechs moving money across borders and iGaming brands serving thousands of players. Today I lead front-end at UX Group, review code, mentor and keep pixels honest. I'm also finishing a degree in Systems Analysis at Universidade São Judas Tadeu (2027).",
       pt: "Comecei a programar em 2019 no Instituto Técnico de Barueri e, desde então, entreguei software para grandes seguradoras, fintechs que movimentam dinheiro entre países e marcas de iGaming com milhares de jogadores. Hoje lidero o front-end na UX Group, faço code review e cuido de cada pixel. Também estou concluindo Análise de Sistemas na Universidade São Judas Tadeu (2027).",
@@ -251,21 +264,28 @@ export const t = {
     },
     languages: { en: "Portuguese (native) · English (intermediate) · Spanish (basic)", pt: "Português (nativo) · Inglês (intermediário) · Espanhol (básico)" },
     education: { en: "Education", pt: "Formação" },
+    schools: [
+      { name: "Universidade São Judas Tadeu", course: { en: "Bachelor in Systems Analysis · 2027", pt: "Bacharelado em Análise de Sistemas · 2027" } },
+      { name: "ITB — Instituto Técnico de Barueri", course: { en: "Technical High School in Informatics", pt: "Técnico em Informática" } },
+    ],
+    languagesLabel: { en: "Languages", pt: "Idiomas" },
+    softLabel: { en: "Strengths", pt: "Pontos fortes" },
   },
   statement: {
     text: {
       en: "Fast interfaces, precise pixels and real-time systems — from Figma to socket.",
       pt: "Interfaces rápidas, pixels precisos e sistemas em tempo real — do Figma ao socket.",
     },
-    glow: { en: "from Figma to socket.", pt: "do Figma ao socket." },
   },
   work: {
     title: { en: "Where I've worked", pt: "Onde trabalhei" },
     details: { en: "Read more", pt: "Ver detalhes" },
     back: { en: "Back", pt: "Voltar" },
+    next: { en: "Next", pt: "Próximo" },
   },
   projects: {
     title: { en: "Selected work", pt: "Trabalhos em destaque" },
+    visit: { en: "Visit", pt: "Visitar" },
     note: {
       en: "Most of my work lives behind NDAs — here's what I can show.",
       pt: "Boa parte do meu trabalho está sob NDA — aqui está o que posso mostrar.",

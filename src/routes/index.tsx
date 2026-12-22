@@ -11,10 +11,10 @@ function Home() {
   return (
     <>
       <Hero />
-      <About />
+      <Projects />
       <Statement />
       <Experience />
-      <Projects />
+      <About />
       <Contact />
     </>
   );
