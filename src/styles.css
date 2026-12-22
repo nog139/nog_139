@@ -1,5 +1,13 @@
+/* Only the parts of HeroUI this site uses: its theme, Modal and Kbd. */
+@layer theme, base, components, utilities;
 @import "tailwindcss";
-@import "@heroui/styles";
+@import "tw-animate-css";
+@import "@heroui/styles/base/base.css" layer(base);
+@import "@heroui/styles/components/modal.css" layer(components);
+@import "@heroui/styles/components/kbd.css" layer(components);
+@import "@heroui/styles/themes/default" layer(theme);
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -111,6 +119,117 @@
   mask-image: radial-gradient(white, black);
 }
 
+/*
+ * Chapters of light. Each color goes from the dark edge of the screen (deep) to the
+ * bright core. White text of 1.2rem semibold and up reads on every tone.
+ */
+.light-blue {
+  --deep: oklch(0.16 0.08 268);
+  --ring-3: oklch(0.3 0.14 266);
+  --ring-2: oklch(0.42 0.18 264);
+  --ring-1: oklch(0.53 0.21 261);
+  --core: oklch(0.62 0.17 250);
+}
+
+.light-violet {
+  --deep: oklch(0.15 0.07 295);
+  --ring-3: oklch(0.3 0.15 298);
+  --ring-2: oklch(0.43 0.2 304);
+  --ring-1: oklch(0.54 0.24 310);
+  --core: oklch(0.66 0.22 318);
+}
+
+.light-red {
+  --deep: oklch(0.16 0.05 15);
+  --ring-3: oklch(0.3 0.11 14);
+  --ring-2: oklch(0.43 0.16 14);
+  --ring-1: oklch(0.54 0.2 16);
+  --core: oklch(0.65 0.2 19);
+}
+
+.light-teal {
+  --deep: oklch(0.15 0.035 225);
+  --ring-3: oklch(0.28 0.055 222);
+  --ring-2: oklch(0.4 0.073 218);
+  --ring-1: oklch(0.5 0.088 214);
+  --core: oklch(0.62 0.105 208);
+}
+
+.light-orange {
+  --deep: oklch(0.16 0.045 30);
+  --ring-3: oklch(0.32 0.11 30);
+  --ring-2: oklch(0.46 0.16 32);
+  --ring-1: oklch(0.56 0.19 36);
+  --core: oklch(0.66 0.18 45);
+}
+
+.light-green {
+  --deep: oklch(0.15 0.035 165);
+  --ring-3: oklch(0.28 0.06 162);
+  --ring-2: oklch(0.4 0.09 160);
+  --ring-1: oklch(0.5 0.115 157);
+  --core: oklch(0.62 0.14 155);
+}
+
+/* Width of the bright core. A chapter can set its own. */
+:root {
+  --light-size: min(150vw, 130svh);
+}
+
+/* Each circle is brighter at its rim, as if the light spread outwards. */
+.light-ring-3 {
+  background: radial-gradient(closest-side, var(--deep), var(--ring-3) 96%);
+}
+
+.light-ring-2 {
+  background: radial-gradient(closest-side, var(--ring-3), var(--ring-2) 94%);
+}
+
+.light-ring-1 {
+  background: radial-gradient(closest-side, var(--ring-2) 40%, var(--ring-1) 96%);
+}
+
+.light-core {
+  background: radial-gradient(closest-side, var(--core) 95%, color-mix(in oklab, var(--core) 82%, white) 99.7%, transparent);
+}
+
+/* Fine noise over the light, which also hides banding in the gradients. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.4 0 0 0 -.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Code colors for the "how it works" sheets. */
+:root {
+  --code-keyword: oklch(0.5 0.2 320);
+  --code-string: oklch(0.48 0.13 150);
+  --code-number: oklch(0.52 0.14 55);
+  --code-tag: oklch(0.5 0.17 255);
+}
+
+.dark {
+  --code-keyword: oklch(0.78 0.15 320);
+  --code-string: oklch(0.82 0.14 150);
+  --code-number: oklch(0.82 0.13 75);
+  --code-tag: oklch(0.76 0.12 250);
+}
+
+/* Page changes: a short cross-fade, with the company name moving into place. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
@@ -168,5 +287,10 @@ body {
   .fx-fill,
   .fx-glow {
     animation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

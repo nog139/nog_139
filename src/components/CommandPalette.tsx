@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Kbd, Modal } from "@heroui/react";
+import { Kbd } from "@heroui/react/kbd";
+import { Modal } from "@heroui/react/modal";
 import { useNavigate } from "@tanstack/react-router";
 import { jobs, profile, psalm, t } from "../lib/content";
 import { openPsalm } from "./Psalm139";
@@ -7,34 +8,13 @@ import { usePrefs } from "../lib/prefs";
 
 type Command = { id: string; group: string; label: string; hint?: string; secret?: boolean; run: () => void };
 
-export function openPalette() {
-  window.dispatchEvent(new Event("palette:open"));
-}
-
-export function CommandPalette() {
-  const [open, setOpen] = useState(false);
+export default function CommandPalette({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
   const navigate = useNavigate();
   const { tr, lang, setLang, toggleTheme, theme } = usePrefs();
   const pt = lang === "pt";
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((o) => !o);
-      }
-    };
-    const onOpen = () => setOpen(true);
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("palette:open", onOpen);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("palette:open", onOpen);
-    };
-  }, []);
 
   useEffect(() => {
     if (open) {

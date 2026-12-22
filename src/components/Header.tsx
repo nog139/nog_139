@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { t } from "../lib/content";
 import { usePrefs } from "../lib/prefs";
-import { openPalette } from "./CommandPalette";
+import { openPalette } from "./PaletteHost";
 import { IconCommand, IconMoon, IconSun } from "./icons";
 
 const links = [

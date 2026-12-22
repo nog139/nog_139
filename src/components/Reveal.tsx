@@ -20,7 +20,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
 export function SectionTitle({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
     <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end">
-      <h2 className="font-display text-4xl font-medium tracking-[-0.04em] sm:text-5xl lg:text-6xl">{children}</h2>
+      <h2 className="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.05em] sm:text-6xl lg:text-7xl">{children}</h2>
       {note && <p className="max-w-xs text-pretty text-muted md:text-right">{note}</p>}
     </Reveal>
   );

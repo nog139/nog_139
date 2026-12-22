@@ -26,7 +26,12 @@ function JobPage() {
 
       <motion.div key={job.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
         <header className="mt-10 border-b border-separator pb-12 sm:mt-16 sm:pb-16">
-          <h1 className="font-display text-[clamp(2.75rem,9vw,7rem)] font-medium leading-[0.96] tracking-[-0.055em]">{job.company}</h1>
+          <h1
+            className="w-fit font-display text-[clamp(2.75rem,min(11vw,18svh),9rem)] font-medium leading-[0.94] tracking-[-0.06em]"
+            style={{ viewTransitionName: `job-${job.slug}` }}
+          >
+            {job.company}
+          </h1>
           <p className="mt-6 text-lg text-muted sm:text-xl">
             {tr(job.role)}, {tr(job.period)}
           </p>

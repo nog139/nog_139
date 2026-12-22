@@ -19,78 +19,46 @@ const spectrum = (
   </>
 );
 
-function Slab({ x, y, rotate, foil, className }: { x: number; y: number; rotate: number; foil?: boolean; className?: string }) {
+/** The two sides of O Cofre's card. */
+export function CardFront() {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
-      <g className={`transition-transform duration-700 ease-out ${className ?? ""}`}>
-        <rect x="-70" y="-112" width="140" height="224" rx="13" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
-        <rect x="-58" y="-100" width="116" height="32" rx="5" fill={soft} />
-        <rect x="-50" y="-91" width="46" height="5" rx="2.5" fill={mid} />
-        <rect x="-50" y="-81" width="30" height="4" rx="2" fill={mid} />
-        <rect x="-58" y="-58" width="116" height="158" rx="8" fill={foil ? "url(#art-foil)" : soft} />
-        <rect x="-49" y="-48" width="98" height="84" rx="5" fill={foil ? "rgb(255 255 255 / 0.28)" : soft} />
-        <path d="M0 -36 L6 -12 L30 -6 L6 0 L0 24 L-6 0 L-30 -6 L-6 -12 Z" fill={foil ? "#fff" : mid} />
-        <rect x="-49" y="50" width="64" height="6" rx="3" fill={foil ? "rgb(255 255 255 / 0.75)" : mid} />
-        <rect x="-49" y="64" width="98" height="4" rx="2" fill={foil ? "rgb(255 255 255 / 0.5)" : soft} />
-        <rect x="-49" y="74" width="80" height="4" rx="2" fill={foil ? "rgb(255 255 255 / 0.5)" : soft} />
+    <svg viewBox="0 0 150 240" className="size-full" aria-hidden>
+      <defs>
+        <linearGradient id="card-foil" x1="0" y1="0" x2="1" y2="1">
+          {spectrum}
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="148" height="238" rx="14" fill="#1b1a21" stroke="#4a4754" strokeWidth="1.5" />
+      <rect x="12" y="12" width="126" height="34" rx="6" fill="#f4f4f3" />
+      <rect x="21" y="22" width="52" height="5" rx="2.5" fill="#18181b" />
+      <rect x="21" y="32" width="34" height="4" rx="2" fill="#8b8a92" />
+      <rect x="112" y="20" width="17" height="18" rx="4" fill="#18181b" />
+      <rect x="12" y="56" width="126" height="172" rx="9" fill="url(#card-foil)" />
+      <rect x="21" y="66" width="108" height="98" rx="6" fill="#fff" fillOpacity="0.3" />
+      <path d="M75 78 L82 108 L112 115 L82 122 L75 152 L68 122 L38 115 L68 108 Z" fill="#fff" />
+      <rect x="21" y="176" width="70" height="7" rx="3.5" fill="#fff" fillOpacity="0.85" />
+      <rect x="21" y="192" width="108" height="4" rx="2" fill="#fff" fillOpacity="0.6" />
+      <rect x="21" y="203" width="88" height="4" rx="2" fill="#fff" fillOpacity="0.6" />
+    </svg>
+  );
+}
+
+export function CardBack() {
+  return (
+    <svg viewBox="0 0 150 240" className="size-full" aria-hidden>
+      <rect x="1" y="1" width="148" height="238" rx="14" fill="#1b1a21" stroke="#4a4754" strokeWidth="1.5" />
+      <rect x="12" y="12" width="126" height="216" rx="9" fill="#27242f" stroke="#3c3947" strokeWidth="1.5" />
+      <g fill="none" stroke="#5a5568" strokeWidth="1.5">
+        <circle cx="75" cy="120" r="42" />
+        <circle cx="75" cy="120" r="30" />
+        <path d="M75 78 V90 M75 150 V162 M33 120 H45 M105 120 H117" strokeLinecap="round" />
       </g>
-    </g>
+      <path d="M75 106 L79 116 L89 120 L79 124 L75 134 L71 124 L61 120 L71 116 Z" fill="#a49fb3" />
+    </svg>
   );
 }
 
 const art: Record<ProjectId, ReactNode> = {
-  cofre: (
-    <>
-      <defs>
-        <linearGradient id="art-foil" x1="0" y1="0" x2="1" y2="1">
-          {spectrum}
-        </linearGradient>
-      </defs>
-      <Slab x={148} y={166} rotate={-13} className="group-hover:-translate-x-3" />
-      <Slab x={332} y={166} rotate={13} className="group-hover:translate-x-3" />
-      <Slab x={240} y={152} rotate={0} foil className="group-hover:-translate-y-2" />
-    </>
-  ),
-  reals: (
-    <>
-      {[0, 1, 2, 3].map((row) => (
-        <g key={row} transform={`translate(60 ${54 + row * 52})`}>
-          <rect width="360" height="42" rx="10" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
-          <rect x="16" y="12" width={[78, 64, 90, 70][row]} height="6" rx="3" fill={mid} />
-          <rect x="16" y="24" width={[60, 82, 56, 74][row]} height="6" rx="3" fill={soft} />
-          {[0, 1, 2].map((col) => {
-            const on = row === 1 && col === 0;
-            return (
-              <g key={col} transform={`translate(${176 + col * 58} 8)`}>
-                <rect width="50" height="26" rx="7" fill={on ? "var(--accent)" : soft} />
-                <rect x="14" y="10.5" width="22" height="5" rx="2.5" fill={on ? "var(--accent-foreground)" : mid} />
-              </g>
-            );
-          })}
-        </g>
-      ))}
-    </>
-  ),
-  betgo: (
-    <>
-      <path
-        d="M158 30 h164 a14 14 0 0 1 14 14 v126 a12 12 0 0 0 0 24 v62 a14 14 0 0 1 -14 14 h-164 a14 14 0 0 1 -14 -14 v-62 a12 12 0 0 0 0 -24 v-126 a14 14 0 0 1 14 -14 z"
-        fill="var(--surface)"
-        stroke="var(--border)"
-        strokeWidth="1.5"
-      />
-      {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(166 ${54 + i * 38})`}>
-          <rect width={[72, 88, 64][i]} height="6" rx="3" fill={mid} />
-          <rect y="12" width="48" height="5" rx="2.5" fill={soft} />
-          <rect x="116" y="-2" width="32" height="20" rx="6" fill={soft} />
-        </g>
-      ))}
-      <path d="M164 182 H316" {...line} strokeDasharray="4 6" />
-      <rect x="166" y="212" width="148" height="34" rx="17" fill="var(--accent)" />
-      <rect x="212" y="226" width="56" height="6" rx="3" fill="var(--accent-foreground)" />
-    </>
-  ),
   realtime: (
     <>
       {[64, 107, 150, 193, 236].map((y, i) => {
@@ -127,22 +95,6 @@ const art: Record<ProjectId, ReactNode> = {
           />
         );
       })}
-    </>
-  ),
-  payments: (
-    <>
-      <path d="M126 150 C 180 60, 300 60, 354 150" {...line} />
-      <path d="M126 150 C 180 60, 300 60, 354 150" fill="none" stroke="var(--foreground)" strokeWidth="1.5" strokeLinecap="round" className="art-flow" />
-      <path d="M126 150 C 180 240, 300 240, 354 150" {...line} strokeDasharray="4 6" />
-      {[104, 376].map((cx) => (
-        <g key={cx}>
-          <circle cx={cx} cy="150" r="34" fill="var(--surface)" stroke="var(--border)" strokeWidth="1.5" />
-          <circle cx={cx} cy="150" r="9" fill={mid} />
-        </g>
-      ))}
-      <rect x="214" y="137" width="52" height="40" rx="10" fill="var(--accent)" />
-      <path d="M226 137 v-9 a14 14 0 0 1 28 0 v9" fill="none" stroke="var(--accent)" strokeWidth="5" />
-      <circle cx="240" cy="157" r="4.5" fill="var(--accent-foreground)" />
     </>
   ),
 };

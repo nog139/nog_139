@@ -20,3 +20,6 @@ export const IconBack = (p: SVGProps<SVGSVGElement>) => (
 export const IconCommand = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" /></svg>
 );
+export const IconInfo = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+);

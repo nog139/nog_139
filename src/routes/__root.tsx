@@ -1,6 +1,6 @@
 import { Outlet, createRootRoute } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
-import { CommandPalette } from "../components/CommandPalette";
+import { PaletteHost } from "../components/PaletteHost";
 import { Header } from "../components/Header";
 import { Psalm139 } from "../components/Psalm139";
 import { Footer } from "../components/Sections";
@@ -34,7 +34,7 @@ function RootLayout() {
             <Outlet />
           </main>
           <Footer />
-          <CommandPalette />
+          <PaletteHost />
           <Psalm139 />
         </>
       </MotionConfig>
